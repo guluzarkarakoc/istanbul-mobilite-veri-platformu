@@ -5,7 +5,7 @@
 DROP TABLE IF EXISTS lake.bronze.trafik;
 
 CREATE TABLE lake.bronze.trafik
-PARTITIONED BY (month(transition_date)) AS                  -- ① Trafik dosyasındaki tarih ve saat kolonu
+PARTITIONED BY (month(DATE_TIME)) AS                  -- ① Trafik dosyasındaki tarih ve saat kolonu
 SELECT * EXCLUDE (filename),
        parse_filename(filename) AS _kaynak_dosya,
        now() AS _yukleme_zamani
